@@ -875,7 +875,7 @@
         "messageVisit": "I'd like to visit {title} (Ref. {reference}).",
         "messageSold": "I saw that {title} (Ref. {reference}) has been sold. Could you tell me about similar homes?",
         "soldNote": "This home has been sold. Ask us about similar homes.",
-        "consent": "I agree to the processing of my data under the <link>Privacy Policy</link>.",
+        "consent": "I agree to the <link>Privacy Policy</link>.",
         "submitInfo": "Request information",
         "submitVisit": "Request a visit",
         "sending": "Sending…",

@@ -8,9 +8,10 @@ import { Link } from '@/i18n/routing';
 const inputBase = 'rounded-xl border bg-white text-base text-[#192537] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b09e80] md:text-sm';
 const okBorder = 'border-[#dfe2e6]';
 const badBorder = 'border-[#b42318]';
-const inputCls = `min-h-[46px] px-3.5 ${inputBase} ${okBorder}`;
+// lg+ sizes are tighter: there the form sits in a sticky column that must fit a 13" laptop screen.
+const inputCls = `min-h-[46px] lg:min-h-[42px] px-3.5 ${inputBase} ${okBorder}`;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const labelCls = 'flex flex-col gap-1.5 text-xs font-semibold text-[#374151]';
+const labelCls = 'flex min-w-0 flex-col gap-1.5 lg:gap-1 text-xs font-semibold text-[#374151]';
 
 type Mode = 'info' | 'visit';
 type FieldKey = 'name' | 'email' | 'message' | 'visitTimes' | 'consent';
@@ -122,14 +123,14 @@ export function SaleContactForm({
     }
 
     const tabCls = (active: boolean) =>
-        `min-h-11 rounded-full text-xs font-bold tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b09e80] ${active ? 'bg-[#192537] text-white' : 'text-[#374151]'}`;
+        `min-h-11 lg:min-h-9 rounded-full text-xs font-bold tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b09e80] ${active ? 'bg-[#192537] text-white' : 'text-[#374151]'}`;
 
     return (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5 lg:gap-3.5">
             {sold ? (
                 <p className="rounded-xl bg-[#f1f3f5] px-4 py-3 text-[13px] leading-relaxed text-[#374151]">{t('soldNote')}</p>
             ) : (
-                <div className="grid grid-cols-2 gap-1 rounded-full bg-[#f1f3f5] p-1">
+                <div className="grid grid-cols-2 gap-1 rounded-full bg-[#f1f3f5] p-1 lg:p-[3px]">
                     <button type="button" aria-pressed={!visit} onClick={() => switchMode('info')} className={tabCls(!visit)}>
                         {t('modeInfo')}
                     </button>
@@ -138,7 +139,9 @@ export function SaleContactForm({
                     </button>
                 </div>
             )}
-            <form className="flex flex-col gap-3" onSubmit={onSubmit} noValidate>
+            <form className="flex flex-col gap-3 lg:gap-2.5" onSubmit={onSubmit} noValidate>
+                {/* Name and phone are short: side by side they save a whole row. */}
+                <div className="grid grid-cols-2 items-start gap-2">
                 <label className={labelCls}>
                     {t('fieldName')}
                     <input
@@ -158,6 +161,21 @@ export function SaleContactForm({
                     />
                     {errorText('name')}
                 </label>
+                <label className={labelCls}>
+                    {t('fieldPhone')}
+                    <input
+                        type="tel"
+                        name="phone"
+                        maxLength={40}
+                        autoComplete="tel"
+                        inputMode="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+351"
+                        className={inputCls}
+                    />
+                </label>
+                </div>
                 <label className={labelCls}>
                     {t('fieldEmail')}
                     <input
@@ -180,24 +198,10 @@ export function SaleContactForm({
                     />
                     {errorText('email')}
                 </label>
-                <label className={labelCls}>
-                    {t('fieldPhone')}
-                    <input
-                        type="tel"
-                        name="phone"
-                        maxLength={40}
-                        autoComplete="tel"
-                        inputMode="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+351"
-                        className={inputCls}
-                    />
-                </label>
                 {/* Three short choices: buttons you see at once read better than a native dropdown. */}
                 <fieldset className="flex flex-col gap-1.5">
-                    <legend className="mb-1.5 text-xs font-semibold text-[#374151]">{t('fieldPurpose')}</legend>
-                    <div className="flex flex-wrap gap-2">
+                    <legend className="mb-1.5 text-xs font-semibold text-[#374151] lg:mb-1">{t('fieldPurpose')}</legend>
+                    <div className="flex flex-wrap gap-2 lg:gap-1.5">
                         {(
                             [
                                 ['live', t('purposeLive')],
@@ -214,7 +218,7 @@ export function SaleContactForm({
                                     onChange={() => setPurpose(value)}
                                     className="peer sr-only"
                                 />
-                                <span className="inline-flex min-h-[42px] items-center rounded-full border border-[#d6d9de] bg-white px-3.5 text-[13px] font-semibold text-[#374151] transition-colors duration-300 hover:border-[#192537] peer-checked:border-[#192537] peer-checked:bg-[#192537] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#b09e80] peer-focus-visible:ring-offset-1">
+                                <span className="inline-flex min-h-[42px] items-center lg:min-h-[34px] rounded-full border border-[#d6d9de] bg-white px-3.5 text-[13px] font-semibold text-[#374151] transition-colors duration-300 hover:border-[#192537] peer-checked:border-[#192537] peer-checked:bg-[#192537] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#b09e80] peer-focus-visible:ring-offset-1">
                                     {text}
                                 </span>
                             </label>
@@ -245,7 +249,7 @@ export function SaleContactForm({
                     <textarea
                         {...fieldProps('message')}
                         name="message"
-                        rows={3}
+                        rows={2}
                         required
                         maxLength={2000}
                         value={message}
@@ -254,7 +258,8 @@ export function SaleContactForm({
                             setMessageTouched(true);
                             clearError('message');
                         }}
-                        className={`px-3.5 py-3 leading-normal ${inputBase} ${errors.message ? badBorder : okBorder}`}
+                        // Two rows to start; grows with what is typed, up to a limit.
+                        className={`max-h-48 min-h-16 px-3.5 py-2.5 leading-normal [field-sizing:content] ${inputBase} ${errors.message ? badBorder : okBorder}`}
                     />
                     {errorText('message')}
                 </label>
@@ -298,7 +303,7 @@ export function SaleContactForm({
                 <button
                     type="submit"
                     disabled={status === 'sending'}
-                    className="flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#192537] text-xs font-bold uppercase tracking-[0.18em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b09e80] focus-visible:ring-offset-2 disabled:opacity-60"
+                    className="flex min-h-[52px] items-center justify-center gap-2 rounded-full lg:min-h-12 bg-[#192537] text-xs font-bold uppercase tracking-[0.18em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b09e80] focus-visible:ring-offset-2 disabled:opacity-60"
                 >
                     {status === 'sending' && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
                     {status === 'sending' ? t('sending') : visit ? t('submitVisit') : t('submitInfo')}
@@ -308,7 +313,7 @@ export function SaleContactForm({
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex min-h-[50px] items-center justify-center gap-2.5 rounded-full border border-[#d6d9de] text-[13px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b09e80]"
+                        className="flex min-h-[50px] items-center justify-center gap-2.5 rounded-full lg:min-h-11 border border-[#d6d9de] text-[13px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b09e80]"
                     >
                         <MessageCircle className="size-[18px] text-[#1d6b40]" aria-hidden="true" />
                         {t('whatsappCta')}

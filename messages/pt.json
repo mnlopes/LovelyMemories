@@ -866,7 +866,7 @@
         "messageVisit": "Gostaria de visitar {title} (Ref. {reference}).",
         "messageSold": "Vi que {title} (Ref. {reference}) já foi vendido. Podem falar-me de imóveis semelhantes?",
         "soldNote": "Este imóvel já foi vendido. Pergunte-nos por imóveis semelhantes.",
-        "consent": "Aceito o tratamento dos meus dados nos termos da <link>Política de Privacidade</link>.",
+        "consent": "Aceito a <link>Política de Privacidade</link>.",
         "submitInfo": "Pedir informação",
         "submitVisit": "Pedir visita",
         "sending": "A enviar…",

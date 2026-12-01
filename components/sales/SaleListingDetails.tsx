@@ -319,30 +319,42 @@ export function SaleListingDetails({
                         id="contact"
                         className="flex w-full scroll-mt-24 flex-col gap-4 lg:sticky lg:top-[112px] lg:max-h-[calc(100vh-128px)] lg:w-[380px] lg:shrink-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-1 lg:[scrollbar-width:thin]"
                     >
-                        <div className="flex flex-col gap-5 rounded-[20px] border border-[#eceef1] bg-white p-6 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.14)] md:p-7">
-                            <div className="flex items-start justify-between gap-3">
-                                <div className="flex flex-col gap-1">
-                                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6b7280]">{t('askingPrice')}</span>
-                                    <span className="text-[38px] font-bold leading-[1.1] tracking-tight text-[#192537]">{priceText}</span>
+                        {/* Kept compact so the whole card, button included, fits under the header on a 13" laptop. */}
+                        <div className="flex flex-col gap-3.5 rounded-[20px] border border-[#eceef1] bg-white p-5 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.14)] md:p-[22px]">
+                            <div className="flex flex-col gap-1">
+                                <div className="flex items-start justify-between gap-3">
+                                    <div className="flex flex-col gap-0.5">
+                                        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6b7280]">{t('askingPrice')}</span>
+                                        <span className="text-[30px] font-bold leading-[1.1] tracking-tight text-[#192537]">{priceText}</span>
+                                    </div>
+                                    <SaleShareButton title={title} />
+                                </div>
+                                {/* Price per m², negotiable and status share one line (wraps if it has to). */}
+                                <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] text-[#6b7280]">
                                     {!sold && !onRequest && perM2 !== null && (
-                                        <span className="text-[13px] text-[#6b7280]">{formatEuro(perM2, locale)}/m²</span>
+                                        <>
+                                            <span>{formatEuro(perM2, locale)}/m²</span>
+                                            <span aria-hidden="true">·</span>
+                                        </>
                                     )}
                                     {!sold && listing.negotiable && !onRequest && (
-                                        <span className="text-[13px] text-[#6b7280]">{t('negotiable')}</span>
+                                        <>
+                                            <span>{t('negotiable')}</span>
+                                            <span aria-hidden="true">·</span>
+                                        </>
                                     )}
-                                </div>
-                                <SaleShareButton title={title} />
+                                    <span className="flex items-center gap-1.5">
+                                        <span aria-hidden="true" className={`size-2 rounded-full ${statusGood ? 'bg-[#2d8653]' : 'bg-[#9ca3af]'}`} />
+                                        <strong className={statusGood ? 'text-[#1d6b40]' : 'text-[#4b5563]'}>{statusLabel}</strong>
+                                    </span>
+                                    {listedDays !== null && (
+                                        <>
+                                            <span aria-hidden="true">·</span>
+                                            <span className="text-[#374151]">{t('listedDaysAgo', { count: Math.max(0, listedDays) })}</span>
+                                        </>
+                                    )}
+                                </p>
                             </div>
-                            <p className="flex items-center gap-2 text-[13px] text-[#374151]">
-                                <span aria-hidden="true" className={`size-2 rounded-full ${statusGood ? 'bg-[#2d8653]' : 'bg-[#9ca3af]'}`} />
-                                <strong className={statusGood ? 'text-[#1d6b40]' : 'text-[#4b5563]'}>{statusLabel}</strong>
-                                {listedDays !== null && (
-                                    <>
-                                        <span aria-hidden="true">·</span>
-                                        {t('listedDaysAgo', { count: Math.max(0, listedDays) })}
-                                    </>
-                                )}
-                            </p>
                             <SaleContactForm
                                 listingId={listing.id}
                                 title={title}
